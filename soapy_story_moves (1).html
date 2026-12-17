@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>The Story Moves: The Cop and the Anthem</title>
+<meta name="claude:search" content="An animated retelling of the first part of The Cop and the Anthem by O’Henry. Soapy walks from his bench along Broadway to a luxurious cafe, dreams of a roast duck dinner, is noticed by the head-waiter because of his tattered trousers, is thrown out, and smashes a shop window, but the policeman will not believe he did it. Play, pause, scrub, see captions with vocabulary, and stop at question points. Class 8 English lesson.">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Nunito+Sans:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f3f1ec; --ink:#1d2433; --muted:#5a6275; --card:#fff; --line:#c9cdd8; --accent:#b4452f;
+  --sky:#8fa3c7; --ground:#d7d2c4; --road:#4b5160; --wall:#c98f6b; --mark:#f6d58a;
+  box-sizing:border-box; padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px); color-scheme:light;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#111724; --ink:#eef0f5; --muted:#a3abbd; --card:#1a2233; --line:#34405a; --accent:#ff8a6b;
+    --sky:#1c2a45; --ground:#5c5a55; --road:#262a35; --wall:#7a4e3a; --mark:#6b5320; color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#111724; --ink:#eef0f5; --muted:#a3abbd; --card:#1a2233; --line:#34405a; --accent:#ff8a6b;
+  --sky:#1c2a45; --ground:#5c5a55; --road:#262a35; --wall:#7a4e3a; --mark:#6b5320; color-scheme:dark;
+}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.55 "Nunito Sans",system-ui,sans-serif}
+main{max-width:960px;margin:0 auto;padding:20px 16px 40px}
+h1{font:700 clamp(26px,4vw,38px)/1.15 Fraunces,Georgia,serif;margin:0 0 4px}
+.sub{color:var(--muted);margin:0 0 14px}
+.stage{position:relative;border-radius:18px;overflow:hidden;border:1px solid var(--line);background:var(--sky)}
+svg{display:block;width:100%;height:auto;position:relative}
+.snow i{position:absolute;top:-8px;width:5px;height:5px;border-radius:50%;background:#fff;opacity:.75;animation:fall linear infinite}
+@keyframes fall{to{transform:translateY(440px)}}
+.cap{margin-top:14px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 18px;min-height:96px}
+.cap p{margin:0;font:500 clamp(18px,2.6vw,22px)/1.45 Fraunces,Georgia,serif}
+mark{background:var(--mark);color:inherit;padding:0 3px;border-radius:3px}
+.word{margin-top:10px;color:var(--muted);min-height:26px}
+.word b{color:var(--ink)}
+.ctl{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:14px}
+button,select{font:600 15px "Nunito Sans",sans-serif;padding:10px 16px;border-radius:10px;border:1px solid var(--ink);background:var(--card);color:var(--ink);cursor:pointer}
+button.main{background:var(--ink);color:var(--bg);min-width:96px}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #e9a63a;outline-offset:2px}
+input[type=range]{flex:1;min-width:140px;accent-color:var(--accent)}
+label.chk{display:flex;gap:6px;align-items:center;color:var(--muted);font-size:14px}
+.chaps{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.chaps button{padding:6px 10px;font-size:13px;border-color:var(--line)}
+.chaps button.on{background:var(--accent);color:#fff;border-color:var(--accent)}
+.ask{margin-top:14px;background:var(--card);border:2px solid var(--accent);border-radius:12px;padding:14px 18px;display:none}
+.ask.show{display:block;animation:pop .35s ease}
+.ask p{margin:0 0 10px;font:500 19px/1.4 Fraunces,Georgia,serif}
+@keyframes pop{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.walls{fill:var(--wall)}
+@media (prefers-reduced-motion:reduce){.snow{display:none}.ask.show{animation:none}}
+</style>
+</head>
+<body>
+<main>
+  <h1>The story moves</h1>
+  <p class="sub">The Cop and the Anthem, from the bench to the broken window. Press Play and watch Soapy’s evening.</p>
+
+  <div class="stage">
+    <div class="snow" id="snow" aria-hidden="true"></div>
+    <svg viewBox="0 0 640 360" role="img" aria-label="Animated street scene following Soapy from a bench to a cafe, then to a shop window he breaks">
+      <rect width="640" height="360" fill="var(--sky)"/>
+      <rect y="282" width="640" height="42" fill="var(--ground)"/>
+      <rect y="320" width="640" height="40" fill="var(--road)"/>
+      <g id="waves" stroke="#c7ccd8" stroke-width="2" fill="none" opacity=".55">
+        <path d="M-80 336 q20 -8 40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0"/>
+        <path d="M-80 350 q20 -8 40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0"/>
+      </g>
+      <text id="sea" x="320" y="330" text-anchor="middle" font-size="14" fill="#fff" font-family="Nunito Sans,sans-serif">level sea of asphalt (Broadway)</text>
+
+      <!-- bench -->
+      <g>
+        <rect x="52" y="236" width="100" height="8" rx="2" fill="#7a4e2d"/><rect x="52" y="256" width="100" height="10" rx="2" fill="#7a4e2d"/>
+        <rect x="60" y="266" width="8" height="26" fill="#3a2d22"/><rect x="136" y="266" width="8" height="26" fill="#3a2d22"/>
+        <text x="102" y="226" text-anchor="middle" font-size="12" fill="var(--ink)">park bench</text>
+      </g>
+
+      <!-- cafe -->
+      <rect class="walls" x="380" y="100" width="240" height="182"/>
+      <rect x="380" y="100" width="240" height="14" fill="#3a2d22"/>
+      <rect x="420" y="122" width="160" height="28" rx="4" fill="#2a1f17"/>
+      <text x="500" y="142" text-anchor="middle" font-family="Fraunces,Georgia,serif" font-size="18" fill="#f6c453">Luxurious Cafe</text>
+      <rect x="394" y="165" width="60" height="70" fill="#f6c453" opacity=".9"/><rect x="546" y="165" width="60" height="70" fill="#f6c453" opacity=".9"/>
+      <rect x="470" y="185" width="55" height="97" fill="#f6d58a"/>
+      <g id="waiter"><text x="497" y="278" text-anchor="middle" font-size="58">🤵</text><text id="eye" x="497" y="206" text-anchor="middle" font-size="20">👀</text></g>
+      <g id="door"><rect x="470" y="185" width="55" height="97" fill="#5a3820" stroke="#2a1f17" stroke-width="2"/><circle cx="515" cy="235" r="3" fill="#f6c453"/></g>
+      <line id="sight" stroke="#e9a63a" stroke-width="3" stroke-dasharray="8 6"/>
+
+      <g id="shop" opacity="0">
+        <rect class="walls" x="380" y="100" width="240" height="182"/><rect x="380" y="100" width="240" height="14" fill="#3a2d22"/>
+        <text x="500" y="142" text-anchor="middle" font-family="Fraunces,Georgia,serif" font-size="18" fill="#fff">Sixth Avenue shop</text>
+        <rect x="400" y="160" width="200" height="104" fill="#f6e3a8" stroke="#2a1f17" stroke-width="4"/>
+        <text x="500" y="232" text-anchor="middle" font-size="38">🎩 👜 🏺</text>
+        <path id="crack" opacity="0" fill="#2a1f17" stroke="#fff" stroke-width="3" d="M450 190 l16 -22 l4 18 l24 -8 l-14 20 l22 16 l-26 0 l4 26 l-18 -18 l-20 20 l6 -26 l-24 -6 l22 -8z"/>
+      </g>
+
+      <!-- Soapy -->
+      <g id="soapy"><g transform="scale(.85)">
+        <g id="legL"><rect x="-13" y="-44" width="11" height="44" fill="#6b6458"/><path d="M-13 -22 l5 4 l-5 4z" fill="#d9c9a3"/><rect x="-17" y="-8" width="19" height="8" rx="4" fill="#4a3b2e"/></g>
+        <g id="legR"><rect x="2" y="-44" width="11" height="44" fill="#6b6458"/><path d="M13 -14 l-5 4 l5 4z" fill="#d9c9a3"/><rect x="-2" y="-8" width="19" height="8" rx="4" fill="#4a3b2e"/></g>
+        <rect x="-22" y="-102" width="44" height="62" rx="9" fill="#3b4a6b"/>
+        <path d="M0 -102 l-9 0 l9 24 l9 -24z" fill="#f4f1ec"/><path d="M-9 -98 l9 5 l9 -5 l0 10 l-9 -5 l-9 5z" fill="#111"/>
+        <rect x="-5" y="-110" width="10" height="10" fill="#e8b98f"/>
+        <circle cx="0" cy="-122" r="16" fill="#e8b98f"/><path d="M-16 -126 q3 -18 16 -18 q13 0 16 18 q-8 -8 -16 -8 q-8 0 -16 8z" fill="#3a2d22"/>
+        <circle cx="-5" cy="-122" r="2" fill="#1d2433"/><circle cx="6" cy="-122" r="2" fill="#1d2433"/>
+        <path id="smile" d="M-6 -114 q6 6 12 0" stroke="#1d2433" stroke-width="2" fill="none"/>
+        <path id="frown" d="M-6 -111 q6 -6 12 0" stroke="#1d2433" stroke-width="2" fill="none"/>
+        <g id="glow"><ellipse cx="0" cy="-92" rx="34" ry="46" fill="rgba(233,166,58,.22)" stroke="#e9a63a" stroke-width="2" stroke-dasharray="5 4"/>
+          <line x1="-40" y1="-56" x2="40" y2="-56" stroke="#e9a63a" stroke-width="2" stroke-dasharray="4 3"/>
+          <text x="0" y="-148" text-anchor="middle" font-size="12" fill="#fff">confident</text><text x="46" y="-44" font-size="16" fill="#fff">?</text></g>
+      </g></g>
+      <g id="feet" opacity="0"><text id="f1" font-size="13" text-anchor="end" fill="#fff"></text><text id="f2" font-size="13" text-anchor="end" fill="#fff"></text></g>
+
+      <circle id="stone" r="7" fill="#777" stroke="#222" opacity="0"/>
+      <g id="people" opacity="0"><text font-size="42">🏃‍♀️🏃</text></g>
+      <g id="runner" opacity="0"><text font-size="44" text-anchor="middle" transform="scale(-1,1)">🏃</text></g>
+      <text id="car" x="606" y="300" font-size="46" text-anchor="middle" opacity="0">🚋</text>
+      <g id="cop" opacity="0">
+        <rect x="-11" y="-38" width="9" height="38" fill="#14233f"/><rect x="3" y="-38" width="9" height="38" fill="#14233f"/>
+        <rect x="-19" y="-88" width="38" height="54" rx="8" fill="#1f3a6e"/>
+        <circle cy="-74" r="3" fill="#f6c453"/><circle cy="-62" r="3" fill="#f6c453"/><circle cy="-50" r="3" fill="#f6c453"/>
+        <circle cy="-103" r="14" fill="#e8b98f"/><path d="M-16 -110 q16 -24 32 0z" fill="#14233f"/><circle cx="-5" cy="-102" r="2"/><circle cx="5" cy="-102" r="2"/>
+        <rect x="18" y="-80" width="6" height="34" rx="3" fill="#6b4a2a"/>
+      </g>
+      <g id="say" opacity="0"><rect x="150" y="54" width="340" height="44" rx="20" fill="#fff" stroke="#1d2433" stroke-width="2"/>
+        <text id="sayt" x="320" y="81" text-anchor="middle" font-size="14" fill="#1d2433"></text></g>
+
+      <!-- dream bubble -->
+      <g id="b1" opacity="0">
+        <rect x="270" y="14" width="230" height="100" rx="34" fill="#fff" stroke="#1d2433" stroke-width="2"/>
+        <circle cx="402" cy="126" r="8" fill="#fff" stroke="#1d2433" stroke-width="2"/><circle cx="410" cy="146" r="6" fill="#fff" stroke="#1d2433" stroke-width="2"/><circle cx="415" cy="162" r="4" fill="#fff" stroke="#1d2433" stroke-width="2"/>
+        <g id="i1"><text font-size="32" text-anchor="middle">🦆</text></g><g id="i2"><text font-size="32" text-anchor="middle">🍷</text></g>
+        <g id="i3"><text font-size="32" text-anchor="middle">🧀</text></g><g id="i4"><text font-size="32" text-anchor="middle">☕</text></g>
+        <g id="i5"><text font-size="14" text-anchor="middle" fill="#1d2433">+ a cigar for one dollar</text></g>
+      </g>
+      <!-- island bubble -->
+      <g id="b2" opacity="0">
+        <rect x="0" y="10" width="150" height="86" rx="30" fill="#fff" stroke="#1d2433" stroke-width="2"/>
+        <circle cx="100" cy="108" r="7" fill="#fff" stroke="#1d2433" stroke-width="2"/><circle cx="108" cy="126" r="5" fill="#fff" stroke="#1d2433" stroke-width="2"/>
+        <text x="50" y="66" font-size="40" text-anchor="middle">🏝️</text><text x="108" y="64" font-size="30" text-anchor="middle" fill="#1d2433">?</text>
+        <text x="75" y="88" font-size="12" text-anchor="middle" fill="#1d2433">another way in</text>
+      </g>
+      <g id="duck" opacity="0"><text font-size="34" text-anchor="middle">🦆</text><text x="0" y="-38" font-size="13" text-anchor="middle" fill="#fff">saved!</text></g>
+    </svg>
+  </div>
+
+  <div class="ctl">
+    <button class="main" id="play">Play</button>
+    <input type="range" id="scrub" min="0" max="70" step="0.1" value="0" aria-label="Story timeline">
+    <select id="spd" aria-label="Speed"><option value="1">Normal</option><option value="0.6">Slow</option></select>
+    <label class="chk"><input type="checkbox" id="ask" checked> Stop to ask questions</label>
+  </div>
+  <div class="chaps" id="chaps"></div>
+
+  <div class="ask" id="q"><p id="qt"></p><button class="main" id="cont">Continue the story</button></div>
+
+  <div class="cap" aria-live="polite"><p id="cap"></p></div>
+  <div class="word" id="word"></div>
+</main>
+
+<script>
+var T=70,t=0,playing=false,last=0,asked={},$=function(i){return document.getElementById(i)};
+var C=[[0,3,"“Soapy left his bench and <mark>strolled</mark> out of the square…”"],
+ [3,9.2,"“…across the level sea of asphalt, where Broadway and Fifth Avenue flow together.”"],
+ [9.2,11,"“Up Broadway he turned, and stopped at a <mark>luxurious</mark> cafe.”"],
+ [11,14.5,"“A roasted mallard duck, thought Soapy, would be about the thing with a bottle of wine and then some cheese, a cup of coffee and a cigar.”"],
+ [14.5,17.4,"“Soapy had confidence in himself from the lowest button of his vest upward.”"],
+ [17.4,21,"“But as Soapy set foot inside the restaurant door, the head-waiter’s <mark>eye fell upon</mark> his <mark>tattered</mark> trousers and <mark>decadent</mark> shoes.”"],
+ [21,26,"“Strong and ready hands turned him about… and averted the <mark>ignoble</mark> fate of the menaced mallard.”"],
+ [26,32,"“Some other way of entering the <mark>limbo</mark> must be devised.”"],
+ [32,37,"“At a corner of Sixth Avenue electric lights and <mark>cunningly</mark> displayed wares behind plateglass made a shop window attractive.”"],
+ [37,41,"“Soapy took a stone and dashed it through the glass.”"],
+ [41,45,"“People came running round the corner, a policeman in the lead.”"],
+ [45,49,"“‘Where’s the man that done that?’ inquired the officer <mark>agitatedly</mark>.”"],
+ [49,53,"“‘Don’t you think that I might have had something to do with it?’ said Soapy…”"],
+ [53,58,"“The policeman refused to accept Soapy even as a <mark>clue</mark>. Men who smash windows do not remain to chat with the police. They <mark>take to their heels</mark>.”"],
+ [58,65,"“The policeman saw a man half-way down the block running to catch a car. With drawn club he joined in the <mark>pursuit</mark>.”"],
+ [65,70.1,"“Soapy, with disgust in his heart, drifted along, twice unsuccessful.”"]];
+var W=[[0.5,3,"strolled","walked in a leisurely way"],[3,9.2,"level sea of asphalt","a wide, flat road compared to a sea. This is a metaphor."],
+ [9.2,11,"luxurious","very comfortable and expensive"],[14.5,17.4,"unsuspected","without anyone doubting him. His plan hides the lower half."],
+ [18.6,21,"tattered, decadent","torn and ragged; old and worn out. “Eye fell upon” means noticed."],
+ [21.5,26,"ignoble","dishonourable. The “menaced mallard” is the duck Soapy meant to eat."],
+ [26.5,32,"coveted, limbo","greatly desired; here, prison, which Soapy wants badly"],
+ [32,37,"cunningly","cleverly, so that people want to look"],
+ [45,49,"agitatedly","in a troubled or nervous way"],
+ [53,58,"take to their heels","run away"],
+ [58,65,"pursuit","chase"],
+ [65,70.1,"drifted","moved slowly, with no clear aim"]];
+var CH=[["Bench",0],["Broadway",3],["Cafe",9.2],["Dream meal",11],["Confidence",14.5],["Waiter looks",17.4],["Thrown out",21],["Next plan",26],["Shop window",32],["Smash",37],["The cop",41],["Not arrested",53],["The chase",58]];
+var P=[[17,"Soapy feels sure of himself. Look at the table: what might the waiter notice?"],[26,"Soapy has failed once. Will he give up? What do you think he tries next?"],[40.5,"The glass is broken. Why does Soapy not run away?"],[53,"Soapy has almost confessed. Will the policeman arrest him? Why or why not?"]];
+var XK=[[0,100],[2,100],[9,400],[10.5,420],[17,420],[19,470],[21,470],[22.2,380],[24,375],[26,375],[29,250],[32,250],[37,335],[65,335],[70,150]];
+function kf(p,tt){if(tt===undefined)tt=t;if(tt<=p[0][0])return p[0][1];for(var i=1;i<p.length;i++){if(tt<p[i][0]){var a=p[i-1],b=p[i];return a[1]+(b[1]-a[1])*(tt-a[0])/(b[0]-a[0]);}}return p[p.length-1][1];}
+function pop(id,x,y,s0){var s=Math.max(0,Math.min(1,(t-s0)*3));$(id).setAttribute("transform","translate("+x+","+y+") scale("+s+")");}
+
+function render(){
+  var x=kf(XK),mv=Math.abs(kf(XK,t+.1)-kf(XK,t-.1))>.5&&t<21||(t>22&&Math.abs(kf(XK,t+.1)-kf(XK,t-.1))>.5);
+  var rot=kf([[0,0],[21,0],[21.8,-20],[22.5,-90],[24,-90],[24.8,-55],[25.5,-18],[26,0]]);
+  var dir=(t>26.4&&t<32)||t>65?-1:1, sw=mv?Math.sin(t*10)*24:0, bob=mv?-Math.abs(Math.sin(t*10))*2:0;
+  $("soapy").setAttribute("transform","translate("+x+","+(300+bob)+") rotate("+rot+") scale("+dir+",1)");
+  $("legL").setAttribute("transform","rotate("+sw+" 0 -44)");$("legR").setAttribute("transform","rotate("+(-sw)+" 0 -44)");
+  var sad=(t>19.8&&t<28.5)||t>62;$("smile").style.opacity=sad?0:1;$("frown").style.opacity=sad?1:0;
+  $("glow").style.opacity=kf([[14.2,0],[14.7,1],[17.2,1],[17.8,0]]);
+  $("waves").setAttribute("transform","translate("+((t*18)%80)+",0)");
+  $("sea").style.opacity=kf([[3,0],[3.8,1],[8.5,1],[9.3,0]]);
+  $("b1").style.opacity=kf([[10.6,0],[11.2,1],[17.3,1],[18,0]]);
+  pop("i1",305,72,11.4);pop("i2",350,72,12.4);pop("i3",395,72,13.4);pop("i4",440,72,14.4);pop("i5",385,102,15.2);
+  var op=kf([[17.4,1],[18.2,.12],[25.5,.12],[26.5,1]]);$("door").setAttribute("transform","translate(470,0) scale("+op+",1) translate(-470,0)");
+  var wo=kf([[18,0],[18.6,1],[24.6,1],[25.2,0]]),wx=kf([[21,0],[21.7,-48],[23,-48],[24.5,0]]);
+  $("waiter").style.opacity=wo;$("waiter").setAttribute("transform","translate("+wx+",0)");
+  var se=kf([[19.2,0],[19.5,1],[21,1],[21.3,0]]);$("sight").style.opacity=se;
+  $("sight").setAttribute("x1",497);$("sight").setAttribute("y1",212);$("sight").setAttribute("x2",x);$("sight").setAttribute("y2",292);
+  $("eye").style.opacity=se;
+  $("feet").style.opacity=kf([[19.6,0],[20,1],[21,1],[21.3,0]]);
+  $("f1").setAttribute("x",x-40);$("f1").setAttribute("y",250);$("f1").textContent="tattered trousers";
+  $("f2").setAttribute("x",x-40);$("f2").setAttribute("y",272);$("f2").textContent="decadent shoes";
+  $("b2").setAttribute("transform","translate("+(x-118)+",70)");$("b2").style.opacity=kf([[26.8,0],[27.5,1],[31,1],[32,0]]);
+  var d=kf([[22.8,0],[23.4,1],[26,1],[27,0]]);$("duck").style.opacity=d;$("duck").setAttribute("transform","translate(300,"+(262-(t-22.8)*4)+")");
+  $("shop").style.opacity=kf([[32,0],[33,1]]);$("crack").style.opacity=t>=40?1:0;
+  var st=$("stone"),f=kf([[39,0],[40,1]]);st.style.opacity=t>=37.5&&t<40?1:0;
+  st.setAttribute("cx",x+22+(470-x-22)*f);st.setAttribute("cy",250-60*f-Math.sin(f*Math.PI)*40);
+  var run=function(a){return Math.abs(Math.sin(t*10))*-a;};
+  $("people").style.opacity=kf([[41,0],[41.5,1],[57,1],[58,0]]);
+  $("people").setAttribute("transform","translate("+kf([[41,660],[44,520]])+","+(300+(t<44?run(4):0))+")");
+  $("cop").style.opacity=t>=41&&t<65?1:0;
+  $("cop").setAttribute("transform","translate("+kf([[41,660],[44,410],[60,410],[65,700]])+","+(300+((t<44||t>60)?run(5):0))+")");
+  $("runner").style.opacity=t>=57.5&&t<64?1:0;$("car").style.opacity=kf([[57.5,0],[58,1],[64,1],[65,0]]);
+  $("runner").setAttribute("transform","translate("+kf([[57.5,470],[64,590]])+","+(300+run(5))+")");
+  var say=t>=45&&t<49?"Cop: “Where’s the man that done that?”":t>=49&&t<53?"Soapy: “Might I have had something to do with it?”":t>=55&&t<58?"Cop thinks: a guilty man would have run!":t>=66?"Soapy: “Twice unsuccessful!”":"";
+  $("say").style.opacity=say?1:0;$("sayt").textContent=say;
+  var c="";C.forEach(function(r){if(t>=r[0]&&t<r[1])c=r[2];});$("cap").innerHTML=c||C[0][2];
+  var w="";W.forEach(function(r){if(t>=r[0]&&t<r[1])w="<b>"+r[2]+"</b>: "+r[3];});$("word").innerHTML=w;
+  $("scrub").value=t;
+  var bs=$("chaps").children,cur=0;CH.forEach(function(h,i){if(t>=h[1])cur=i;});
+  for(var i=0;i<bs.length;i++)bs[i].classList.toggle("on",i===cur);
+  $("play").textContent=playing?"Pause":(t>=T?"Replay":"Play");
+}
+function hideQ(){$("q").classList.remove("show");}
+function setPlay(v){playing=v;if(v){last=performance.now();requestAnimationFrame(tick);}render();}
+function tick(ts){
+  if(!playing)return;var nt=t+(ts-last)/1000*parseFloat($("spd").value);last=ts;
+  if($("ask").checked){for(var i=0;i<P.length;i++){if(!asked[P[i][0]]&&t<P[i][0]&&nt>=P[i][0]){asked[P[i][0]]=1;t=P[i][0];$("qt").textContent=P[i][1];$("q").classList.add("show");playing=false;render();return;}}}
+  t=Math.min(T,nt);if(t>=T)playing=false;render();if(playing)requestAnimationFrame(tick);
+}
+function seek(v){t=v;asked={};P.forEach(function(p){if(t>p[0])asked[p[0]]=1;});hideQ();render();}
+$("play").onclick=function(){hideQ();if(t>=T){seek(0);}setPlay(!playing);};
+$("cont").onclick=function(){hideQ();setPlay(true);};
+$("scrub").oninput=function(){seek(parseFloat(this.value));};
+CH.forEach(function(h){var b=document.createElement("button");b.textContent=h[0];b.onclick=function(){seek(h[1]);};$("chaps").appendChild(b);});
+var sn="",k;for(k=0;k<22;k++){sn+='<i style="left:'+(k*4.6+Math.random()*3)+'%;animation-duration:'+(5+Math.random()*6)+'s;animation-delay:-'+(Math.random()*8)+'s"></i>';}$("snow").innerHTML=sn;
+render();
+</script>
+</body>
+</html>
